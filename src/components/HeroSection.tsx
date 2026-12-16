@@ -1,0 +1,221 @@
+﻿import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Calendar, ChevronDown, Sparkles, Users } from 'lucide-react';
+import type { QuickSearchState, Room } from '../types';
+import { ArchEmblem } from './ArchEmblem';
+import { LUXURY_EASE } from './MotionPrimitives';
+
+interface HeroSectionProps {
+  rooms: Room[];
+  search: QuickSearchState;
+  onChangeSearch: (next: QuickSearchState) => void;
+  onReserveFromHero: () => void;
+}
+
+export function HeroSection({
+  rooms,
+  search,
+  onChangeSearch,
+  onReserveFromHero,
+}: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const headlineY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="top"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#021C20]"
+    >
+      {/* Parallax Background Video (Real Hotel Jay Palace Twilight Drone Film) */}
+      <motion.div style={{ y: bgY }} className="absolute inset-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/images/hero-palace.jpg"
+          className="w-full h-full object-cover opacity-90"
+        >
+          <source src="/videos/hero-palace.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#021C20]/70 via-[#042A30]/35 to-[#021C20]/90" />
+      </motion.div>
+
+      {/* Top Spacer */}
+      <div className="h-24" />
+
+      {/* Center Editorial Headline */}
+      <motion.div
+        style={{ y: headlineY, opacity: headlineOpacity }}
+        className="relative z-10 max-w-5xl mx-auto px-6 text-center py-12"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: LUXURY_EASE }}
+          className="inline-flex flex-col items-center mb-6"
+        >
+          <div className="animate-float-slow">
+            <ArchEmblem className="w-11 h-11 text-[#E2C578] mb-3" />
+          </div>
+          <div className="flex items-center gap-3 text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#E2C578]">
+            <motion.span
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="w-8 h-px bg-[#C9A24B]/70 origin-right"
+            />
+            <span>Hotel • Restaurant • Resort</span>
+            <motion.span
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="w-8 h-px bg-[#C9A24B]/70 origin-left"
+            />
+          </div>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.95, delay: 0.15, ease: LUXURY_EASE }}
+          className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-[#FAF6EF] leading-[1.08] tracking-tight"
+        >
+          Welcome to Hotel Jay Palace
+          <span className="block italic text-[#E2C578] font-normal mt-1">
+            Royal Comfort, Warm Hospitality
+          </span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.3, ease: LUXURY_EASE }}
+          className="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-[#FAF6EF]/85 font-light leading-relaxed"
+        >
+          Experience illuminated heritage architecture, modern luxury suites, an air-conditioned
+          family dining hall, open-air garden lawns, and an enchanting rooftop terrace.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.45, ease: LUXURY_EASE }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-4"
+        >
+          <Link
+            to="/stays"
+            className="btn-gold-shimmer px-7 py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm transition-all shadow-lg hover:-translate-y-0.5"
+          >
+            Explore Suites &amp; Villas
+          </Link>
+          <Link
+            to="/weddings"
+            className="px-7 py-3.5 border border-[#FAF6EF]/40 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.22em] font-medium rounded-sm backdrop-blur-sm transition-all hover:-translate-y-0.5"
+          >
+            Destination Weddings
+          </Link>
+        </motion.div>
+      </motion.div>
+
+      {/* Floating Quick Booking Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.95, delay: 0.55, ease: LUXURY_EASE }}
+        className="relative z-20 max-w-[1320px] w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12"
+      >
+        <div className="bg-[#042A30]/92 backdrop-blur-xl border border-[#C9A24B]/35 rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-4 sm:p-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <div>
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+                <Calendar className="w-3.5 h-3.5" /> Check-In
+              </label>
+              <input
+                type="date"
+                value={search.checkIn}
+                onChange={(e) => onChangeSearch({ ...search, checkIn: e.target.value })}
+                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 rounded-sm outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+                <Calendar className="w-3.5 h-3.5" /> Check-Out
+              </label>
+              <input
+                type="date"
+                value={search.checkOut}
+                onChange={(e) => onChangeSearch({ ...search, checkOut: e.target.value })}
+                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 rounded-sm outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+                <Sparkles className="w-3.5 h-3.5" /> Sanctuary
+              </label>
+              <div className="relative">
+                <select
+                  value={search.roomSlug}
+                  onChange={(e) => onChangeSearch({ ...search, roomSlug: e.target.value })}
+                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
+                >
+                  {rooms.map((room) => (
+                    <option key={room.slug} value={room.slug} className="bg-[#042A30]">
+                      {room.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-[#E2C578] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+                <Users className="w-3.5 h-3.5" /> Guests
+              </label>
+              <div className="relative">
+                <select
+                  value={search.guests}
+                  onChange={(e) =>
+                    onChangeSearch({ ...search, guests: Number(e.target.value) })
+                  }
+                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
+                >
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={n} className="bg-[#042A30]">
+                      {n} {n === 1 ? 'Guest' : 'Guests'}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-[#E2C578] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onReserveFromHero}
+              className="btn-gold-shimmer w-full py-3 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-[11px] uppercase tracking-[0.22em] font-semibold rounded-sm transition-all cursor-pointer shadow-md hover:-translate-y-0.5"
+            >
+              Book Direct
+            </button>
+          </div>
+          <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#FAF6EF]/70">
+            <span>Best Rate Guaranteed • Complimentary Artisanal Breakfast &amp; Hi-Tea</span>
+            <span className="text-[#E2C578]">Instant Confirmation via Supabase Concierge</span>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
