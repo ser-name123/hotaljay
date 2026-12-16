@@ -159,7 +159,7 @@ export function BookingModal({ isOpen, rooms, initialSearch, onClose }: BookingM
                 <select
                   value={selectedRoom?.slug || ''}
                   onChange={(e) => setRoomSlug(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
+                  className="w-full px-4 py-3 bg-white border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
                 >
                   {rooms.map((r) => (
                     <option key={r.slug} value={r.slug}>
@@ -170,7 +170,7 @@ export function BookingModal({ isOpen, rooms, initialSearch, onClose }: BookingM
               </div>
 
               {/* Dates & Counts */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#C9A24B]" /> Check-In *

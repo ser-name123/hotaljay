@@ -308,7 +308,50 @@ export function WeddingsPage({ onOpenWeddingInquiry }: WeddingsPageProps) {
             </h2>
           </div>
 
-          <Reveal className="overflow-x-auto bg-white border border-[#042A30]/12 rounded-sm shadow-sm">
+          {/* Mobile Native Venue Capacity Cards */}
+          <div className="md:hidden space-y-4">
+            {CAPACITY_TABLE.map((row) => (
+              <div
+                key={row.venue}
+                className="p-5 bg-white border border-[#042A30]/12 rounded-sm shadow-sm space-y-3"
+              >
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#9A7524] font-semibold">
+                    {row.setting}
+                  </span>
+                  <h3 className="font-serif text-2xl text-[#042A30] mt-0.5">{row.venue}</h3>
+                </div>
+                <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#042A30]/10 text-xs">
+                  <div>
+                    <span className="block text-[#6B7678]">Area</span>
+                    <strong className="text-[#042A30]">{row.area}</strong>
+                  </div>
+                  <div>
+                    <span className="block text-[#6B7678]">Floating Capacity</span>
+                    <strong className="text-[#042A30]">{row.floating} Guests</strong>
+                  </div>
+                  <div>
+                    <span className="block text-[#6B7678]">Theatre</span>
+                    <strong className="text-[#042A30]">{row.theatre}</strong>
+                  </div>
+                  <div>
+                    <span className="block text-[#6B7678]">Cluster</span>
+                    <strong className="text-[#042A30]">{row.cluster}</strong>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onOpenWeddingInquiry(row.venue)}
+                  className="w-full py-2.5 bg-[#042A30] text-[#E2C578] text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm cursor-pointer"
+                >
+                  Inquire This Venue
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Full Capacity Table */}
+          <Reveal className="hidden md:block overflow-x-auto bg-white border border-[#042A30]/12 rounded-sm shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#042A30] text-[#E2C578] text-[11px] uppercase tracking-[0.2em]">

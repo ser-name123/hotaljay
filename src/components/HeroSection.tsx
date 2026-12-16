@@ -51,12 +51,12 @@ export function HeroSection({
       </motion.div>
 
       {/* Top Spacer */}
-      <div className="h-24" />
+      <div className="h-20 sm:h-24" />
 
       {/* Center Editorial Headline */}
       <motion.div
         style={{ y: headlineY, opacity: headlineOpacity }}
-        className="relative z-10 max-w-5xl mx-auto px-6 text-center py-12"
+        className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 text-center py-8 sm:py-12"
       >
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -135,40 +135,40 @@ export function HeroSection({
         className="relative z-20 max-w-[1320px] w-full mx-auto px-4 sm:px-6 pb-8 sm:pb-12"
       >
         <div className="bg-[#042A30]/92 backdrop-blur-xl border border-[#C9A24B]/35 rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-4 sm:p-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
             <div>
-              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#E2C578] mb-1.5 sm:mb-2">
                 <Calendar className="w-3.5 h-3.5" /> Check-In
               </label>
               <input
                 type="date"
                 value={search.checkIn}
                 onChange={(e) => onChangeSearch({ ...search, checkIn: e.target.value })}
-                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 rounded-sm outline-none transition-colors"
+                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-base sm:text-sm px-2.5 sm:px-3.5 py-2.5 rounded-sm outline-none transition-colors"
               />
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#E2C578] mb-1.5 sm:mb-2">
                 <Calendar className="w-3.5 h-3.5" /> Check-Out
               </label>
               <input
                 type="date"
                 value={search.checkOut}
                 onChange={(e) => onChangeSearch({ ...search, checkOut: e.target.value })}
-                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 rounded-sm outline-none transition-colors"
+                className="w-full bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-base sm:text-sm px-2.5 sm:px-3.5 py-2.5 rounded-sm outline-none transition-colors"
               />
             </div>
 
-            <div>
-              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+            <div className="col-span-2 sm:col-span-1">
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#E2C578] mb-1.5 sm:mb-2">
                 <Sparkles className="w-3.5 h-3.5" /> Sanctuary
               </label>
               <div className="relative">
                 <select
                   value={search.roomSlug}
                   onChange={(e) => onChangeSearch({ ...search, roomSlug: e.target.value })}
-                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
+                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-base sm:text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
                 >
                   {rooms.map((room) => (
                     <option key={room.slug} value={room.slug} className="bg-[#042A30]">
@@ -180,8 +180,8 @@ export function HeroSection({
               </div>
             </div>
 
-            <div>
-              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#E2C578] mb-2">
+            <div className="col-span-2 sm:col-span-1">
+              <label className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#E2C578] mb-1.5 sm:mb-2">
                 <Users className="w-3.5 h-3.5" /> Guests
               </label>
               <div className="relative">
@@ -190,7 +190,7 @@ export function HeroSection({
                   onChange={(e) =>
                     onChangeSearch({ ...search, guests: Number(e.target.value) })
                   }
-                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
+                  className="w-full appearance-none bg-[#021C20]/80 border border-white/15 focus:border-[#C9A24B] text-[#FAF6EF] text-base sm:text-sm px-3.5 py-2.5 pr-8 rounded-sm outline-none transition-colors"
                 >
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <option key={n} value={n} className="bg-[#042A30]">
@@ -205,7 +205,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={onReserveFromHero}
-              className="btn-gold-shimmer w-full py-3 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-[11px] uppercase tracking-[0.22em] font-semibold rounded-sm transition-all cursor-pointer shadow-md hover:-translate-y-0.5"
+              className="btn-gold-shimmer col-span-2 lg:col-span-1 w-full py-3.5 sm:py-3 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-[11px] uppercase tracking-[0.22em] font-semibold rounded-sm transition-all cursor-pointer shadow-md hover:-translate-y-0.5"
             >
               Book Direct
             </button>

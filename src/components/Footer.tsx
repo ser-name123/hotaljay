@@ -92,7 +92,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8">
           {/* 1. VIP Privilege Club / Pre-Footer Band */}
           <div className="py-12 sm:py-14 border-b border-white/10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-gradient-to-r from-[#042A30]/95 via-[#06363E]/85 to-[#042A30]/95 border border-[#C9A24B]/30 rounded-sm p-7 sm:p-10 shadow-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-center bg-gradient-to-r from-[#042A30]/95 via-[#06363E]/85 to-[#042A30]/95 border border-[#C9A24B]/30 rounded-sm p-5 sm:p-10 shadow-2xl">
               <div className="space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-[#E2C578] font-semibold">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="flex-1 px-4 py-3.5 bg-[#021C20]/85 border border-white/15 focus:border-[#C9A24B] rounded-sm text-sm text-[#FAF6EF] placeholder:text-[#FAF6EF]/45 outline-none transition-colors"
+                      className="flex-1 px-4 py-3.5 bg-[#021C20]/85 border border-white/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm text-[#FAF6EF] placeholder:text-[#FAF6EF]/45 outline-none transition-colors"
                     />
                     <button
                       type="submit"

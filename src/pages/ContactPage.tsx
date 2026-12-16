@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   Car,
   CheckCircle2,
@@ -349,20 +349,21 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="sm:col-span-1">
-                      <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div>
                       <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
                         Preferred Date
@@ -371,7 +372,7 @@ export function ContactPage() {
                         type="date"
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
-                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
+                        className="w-full px-3 sm:px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
                       />
                     </div>
                     <div>
@@ -385,7 +386,7 @@ export function ContactPage() {
                         value={guestCount}
                         onChange={(e) => setGuestCount(e.target.value)}
                         placeholder="e.g. 4"
-                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
+                        className="w-full px-3 sm:px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
                       />
                     </div>
                   </div>

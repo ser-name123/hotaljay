@@ -227,13 +227,13 @@ export function GalleryPage() {
 
       {/* Sticky Editorial Media Switcher Bar */}
       <div className="sticky top-[68px] sm:top-[76px] z-30 bg-[#042A30]/95 backdrop-blur-md border-y border-[#C9A24B]/30 shadow-md">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar flex-nowrap">
             {(
               [
-                { id: 'all', label: `All Media (${PHOTOS.length + VIDEOS.length})`, icon: Sparkles },
+                { id: 'all', label: `All (${PHOTOS.length + VIDEOS.length})`, icon: Sparkles },
                 { id: 'photos', label: `Photos (${PHOTOS.length})`, icon: Images },
-                { id: 'videos', label: `Palace Films (${VIDEOS.length})`, icon: Film },
+                { id: 'videos', label: `Films (${VIDEOS.length})`, icon: Film },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -243,7 +243,7 @@ export function GalleryPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setMediaTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-[11px] uppercase tracking-[0.18em] rounded-full sm:rounded-sm transition-all cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-[11px] uppercase tracking-[0.16em] rounded-full sm:rounded-sm transition-all cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-[#C9A24B] text-[#042A30] font-semibold shadow-sm'
                       : 'text-[#FAF6EF]/80 hover:text-[#E2C578] bg-white/5'
@@ -598,7 +598,7 @@ export function GalleryPage() {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25 }}
-                className="max-w-5xl max-h-full px-12 flex flex-col items-center"
+                className="max-w-5xl max-h-full px-2 sm:px-12 flex flex-col items-center"
                 onClick={(e) => e.stopPropagation()}
               >
                 <img

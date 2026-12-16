@@ -21,7 +21,7 @@ export function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative min-h-[54vh] sm:min-h-[60vh] flex items-end overflow-hidden bg-[#021C20] pt-28 pb-14 sm:pb-20">
+    <section className="relative min-h-[44vh] sm:min-h-[56vh] flex items-end overflow-hidden bg-[#021C20] pt-24 sm:pt-28 pb-10 sm:pb-18">
       <div className="absolute inset-0">
         <img
           src={imageUrl}

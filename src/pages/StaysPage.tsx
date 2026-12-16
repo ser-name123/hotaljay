@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import {
   Car,
   Check,
@@ -148,7 +148,51 @@ export function StaysPage({ rooms, loading, onSelectRoomToBook }: StaysPageProps
               </h2>
             </div>
 
-            <Reveal className="overflow-x-auto bg-white border border-[#042A30]/12 rounded-sm shadow-sm">
+            {/* Mobile Native Comparison Cards */}
+            <div className="md:hidden space-y-4">
+              {rooms.map((room) => (
+                <div
+                  key={room.slug}
+                  className="p-5 bg-white border border-[#042A30]/12 rounded-sm shadow-sm space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-serif text-xl text-[#042A30] font-medium">
+                        {room.name}
+                      </h3>
+                      <p className="text-xs text-[#5A6668] mt-0.5">{room.view_type}</p>
+                    </div>
+                    <span className="font-serif text-xl text-[#9A7524] font-semibold shrink-0">
+                      {formatINR(room.price_per_night)}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#042A30]/10 text-[11px] text-[#042A30]">
+                    <div>
+                      <span className="block text-[#6B7678]">Size</span>
+                      <strong>{room.size_sqft} sq.ft</strong>
+                    </div>
+                    <div>
+                      <span className="block text-[#6B7678]">Guests</span>
+                      <strong>Up to {room.max_guests}</strong>
+                    </div>
+                    <div>
+                      <span className="block text-[#6B7678]">Bed</span>
+                      <strong className="truncate block">{room.bed_type}</strong>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectRoomToBook(room)}
+                    className="w-full py-2.5 bg-[#042A30] text-[#E2C578] text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm cursor-pointer"
+                  >
+                    Reserve Now
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Full Comparison Table */}
+            <Reveal className="hidden md:block overflow-x-auto bg-white border border-[#042A30]/12 rounded-sm shadow-sm">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-[#042A30] text-[#E2C578] text-[11px] uppercase tracking-[0.2em]">

@@ -122,7 +122,7 @@ export function SuitesSection({ rooms, loading, onSelectRoomToBook }: SuitesSect
                     </p>
 
                     {/* Specs Strip */}
-                    <div className="grid grid-cols-3 gap-3 my-5 py-3.5 border-y border-[#042A30]/10 text-xs text-[#042A30]">
+                    <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-x-4 gap-y-2 my-5 py-3.5 border-y border-[#042A30]/10 text-xs text-[#042A30]">
                       <div className="flex items-center gap-1.5">
                         <Maximize2 className="w-3.5 h-3.5 text-[#C9A24B]" />
                         <span>{room.size_sqft} sq.ft</span>
