@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { LUXURY_EASE } from '../components/MotionPrimitives';
+import { usePageSeo } from '../lib/seo';
 
 type MediaTab = 'all' | 'photos' | 'videos';
 type LayoutMode = 'masonry' | 'grid';
@@ -170,6 +171,13 @@ const VIDEOS = [
 ];
 
 export function GalleryPage() {
+  usePageSeo({
+    title: 'Photo & Video Gallery — Hotel Jay Palace, Reengus Near Khatu Shyam Ji',
+    description:
+      'View genuine exterior, A.C. rooms, family restaurant, garden lawn and evening event photos and videos of Hotel Jay Palace on N.H.-52, Opp. Bawdi ka Balaji, Reengus.',
+    path: '/gallery',
+  });
+
   const [mediaTab, setMediaTab] = useState<MediaTab>('all');
   const [activeCategory, setActiveCategory] =
     useState<(typeof GALLERY_CATEGORIES)[number]>('All');

@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import type { Room } from '../types';
 import { formatINR } from '../lib/api';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
+import { usePageSeo } from '../lib/seo';
 import { PageHero } from '../components/PageHero';
 import { SuitesSection } from '../components/SuitesSection';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
@@ -73,6 +75,13 @@ const FAQS = [
 
 export function StaysPage({ rooms, loading, onSelectRoomToBook }: StaysPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  usePageSeo({
+    title: 'Rooms & Stay Near Khatu Shyam Ji, Reengus — Hotel Jay Palace',
+    description:
+      'Compare A.C. room categories and family suites at Hotel Jay Palace on N.H.-52, Opp. Bawdi ka Balaji, Reengus, near Khatu Shyam Ji Temple. Enquire directly for availability and tariff.',
+    path: '/stays',
+  });
 
   return (
     <>
@@ -162,8 +171,8 @@ export function StaysPage({ rooms, loading, onSelectRoomToBook }: StaysPageProps
                       </h3>
                       <p className="text-xs text-[#5A6668] mt-0.5">{room.view_type}</p>
                     </div>
-                    <span className="font-serif text-xl text-[#9A7524] font-semibold shrink-0">
-                      {formatINR(room.price_per_night)}
+                    <span className="font-serif text-lg text-[#9A7524] font-semibold shrink-0">
+                      {room.price_per_night > 0 ? formatINR(room.price_per_night) : 'Enquire'}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-[#042A30]/10 text-[11px] text-[#042A30]">
@@ -216,7 +225,7 @@ export function StaysPage({ rooms, loading, onSelectRoomToBook }: StaysPageProps
                       <td className="py-4 px-6 text-[#5A6668]">{room.bed_type}</td>
                       <td className="py-4 px-6 text-[#5A6668]">{room.view_type}</td>
                       <td className="py-4 px-6 font-serif text-lg text-[#9A7524] font-semibold">
-                        {formatINR(room.price_per_night)}
+                        {room.price_per_night > 0 ? formatINR(room.price_per_night) : 'Enquire for Tariff'}
                       </td>
                       <td className="py-4 px-6 text-right">
                         <button
@@ -354,14 +363,16 @@ export function StaysPage({ rooms, loading, onSelectRoomToBook }: StaysPageProps
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="tel:+919829012345"
+                href={HOTEL_INFO.phoneHref}
                 className="px-5 py-3 border border-[#C9A24B]/45 hover:border-[#E2C578] text-[#FAF6EF] text-xs uppercase tracking-[0.2em] rounded-sm inline-flex items-center gap-2"
               >
                 <Phone className="w-4 h-4 text-[#E2C578]" />
-                <span>Call Desk</span>
+                <span>Call {HOTEL_INFO.phoneDisplay}</span>
               </a>
               <a
-                href="https://wa.me/919829012345?text=Hello%20Hotel%20Jay%20Palace%2C%20I%20would%20like%20to%20book%20rooms."
+                href={getWhatsAppUrl(
+                  'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to enquire about group or family room bookings.'
+                )}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-gold-shimmer px-5 py-3 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center gap-2"

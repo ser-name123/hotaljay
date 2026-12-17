@@ -1,6 +1,7 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Phone, X } from 'lucide-react';
+import { HOTEL_INFO } from '../lib/hotelInfo';
 
 interface NavbarProps {
   onOpenBooking: () => void;
@@ -8,9 +9,10 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Stays', to: '/stays' },
-  { label: 'Dining', to: '/dining' },
-  { label: 'Experiences', to: '/experiences' },
+  { label: 'About', to: '/about' },
+  { label: 'Rooms', to: '/stays' },
+  { label: 'Resort', to: '/experiences' },
+  { label: 'Restaurant', to: '/dining' },
   { label: 'Weddings', to: '/weddings' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
@@ -51,14 +53,14 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `relative py-1 text-[11px] uppercase tracking-[0.22em] transition-colors font-medium ${
+                `relative py-1 text-[11px] uppercase tracking-[0.2em] transition-colors font-medium ${
                   isActive
                     ? 'text-[#E2C578] after:content-[""] after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-[1.5px] after:bg-[#C9A24B]'
                     : 'text-[#FAF6EF]/90 hover:text-[#E2C578]'
@@ -71,28 +73,28 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
         </nav>
 
         {/* Actions */}
-        <div className="hidden md:flex items-center gap-5">
+        <div className="hidden md:flex items-center gap-4 xl:gap-5">
           <a
-            href="tel:+919829012345"
-            className="hidden xl:flex items-center gap-2 text-xs tracking-wider text-[#E2C578]/90 hover:text-[#E2C578] transition-colors"
+            href={HOTEL_INFO.phoneHref}
+            className="hidden xl:flex items-center gap-2 text-xs tracking-wider text-[#E2C578]/95 hover:text-[#E2C578] transition-colors whitespace-nowrap"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>+91 98290 12345</span>
+            <span>{HOTEL_INFO.phoneDisplay}</span>
           </a>
           <button
             type="button"
             onClick={onOpenBooking}
-            className="px-6 py-2.5 bg-[#C9A24B] hover:bg-[#DFC075] text-[#042A30] text-[11px] uppercase tracking-[0.22em] font-semibold rounded-sm transition-all duration-300 shadow-md hover:shadow-[#C9A24B]/30 cursor-pointer"
+            className="btn-gold-shimmer px-5 xl:px-6 py-2.5 bg-[#C9A24B] hover:bg-[#DFC075] text-[#042A30] text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm transition-all duration-300 shadow-md hover:shadow-[#C9A24B]/30 cursor-pointer whitespace-nowrap"
           >
-            Reserve Stay
+            Enquire Now
           </button>
         </div>
 
         {/* Mobile Quick Call + Menu */}
         <div className="lg:hidden flex items-center gap-2">
           <a
-            href="tel:+919829012345"
-            aria-label="Call Concierge"
+            href={HOTEL_INFO.phoneHref}
+            aria-label="Call Hotel Jay Palace"
             className="w-10 h-10 rounded-full bg-[#021C20]/70 border border-[#C9A24B]/40 text-[#E2C578] flex items-center justify-center active:scale-95 transition-transform"
           >
             <Phone className="w-4 h-4" />
@@ -120,7 +122,9 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   `text-xs uppercase tracking-[0.24em] py-1.5 border-b border-white/5 ${
-                    isActive ? 'text-[#E2C578] font-semibold' : 'text-[#FAF6EF]/90 hover:text-[#E2C578]'
+                    isActive
+                      ? 'text-[#E2C578] font-semibold'
+                      : 'text-[#FAF6EF]/90 hover:text-[#E2C578]'
                   }`
                 }
               >
@@ -130,11 +134,11 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           </div>
           <div className="pt-2 flex flex-col gap-3">
             <a
-              href="tel:+919829012345"
-              className="flex items-center justify-center gap-2 text-xs text-[#E2C578] py-2 border border-[#C9A24B]/30 rounded-sm"
+              href={HOTEL_INFO.phoneHref}
+              className="flex items-center justify-center gap-2 text-xs text-[#E2C578] py-2.5 border border-[#C9A24B]/30 rounded-sm"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>+91 98290 12345</span>
+              <span>{HOTEL_INFO.phoneDisplay}</span>
             </a>
             <button
               type="button"
@@ -144,7 +148,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
               }}
               className="w-full py-3 bg-[#C9A24B] text-[#042A30] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm"
             >
-              Reserve Stay
+              Enquire Now
             </button>
           </div>
         </div>

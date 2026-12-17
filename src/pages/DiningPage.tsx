@@ -13,7 +13,8 @@ import {
 import { PageHero } from '../components/PageHero';
 import { DiningSection } from '../components/DiningSection';
 import { LUXURY_EASE, Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
-import { formatINR } from '../lib/api';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
+import { usePageSeo } from '../lib/seo';
 
 interface DiningPageProps {
   onOpenDiningInquiry: (venue: string) => void;
@@ -161,6 +162,13 @@ const KITCHEN_PILLARS = [
 export function DiningPage({ onOpenDiningInquiry }: DiningPageProps) {
   const [activeTab, setActiveTab] = useState<(typeof MENU_TABS)[number]>('All');
 
+  usePageSeo({
+    title: 'Restaurant in Reengus Near Khatu Shyam Ji — Hotel Jay Palace',
+    description:
+      'Dine at Hotel Jay Palace Family Restaurant on N.H.-52, Opp. Bawdi ka Balaji, Reengus, near Khatu Shyam Ji Temple. Air-conditioned hall, open-air garden seating & rooftop dining.',
+    path: '/dining',
+  });
+
   const visibleDishes = useMemo(() => {
     if (activeTab === 'All') return MENU_ITEMS;
     return MENU_ITEMS.filter((d) => d.category === activeTab);
@@ -240,8 +248,8 @@ export function DiningPage({ onOpenDiningInquiry }: DiningPageProps) {
                         {dish.name}
                       </h3>
                     </div>
-                    <span className="font-serif text-2xl text-[#042A30] font-semibold shrink-0">
-                      {formatINR(dish.price)}
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-[#9A7524] bg-[#FAF6EF] border border-[#C9A24B]/30 px-2.5 py-1 rounded-sm font-semibold shrink-0">
+                      Freshly Made
                     </span>
                   </div>
                   <p className="text-sm text-[#5A6668] font-light leading-relaxed mt-2.5">
@@ -370,14 +378,16 @@ export function DiningPage({ onOpenDiningInquiry }: DiningPageProps) {
               <span>Reserve a Table</span>
             </button>
             <a
-              href="tel:+919829012345"
+              href={HOTEL_INFO.phoneHref}
               className="px-6 py-4 border border-[#C9A24B]/45 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.2em] rounded-sm inline-flex items-center gap-2 transition-colors"
             >
               <Phone className="w-4 h-4 text-[#E2C578]" />
-              <span>Call Desk</span>
+              <span>Call {HOTEL_INFO.phoneDisplay}</span>
             </a>
             <a
-              href="https://wa.me/919829012345?text=Hello%20Hotel%20Jay%20Palace%2C%20I%20would%20like%20to%20reserve%20a%20dining%20table."
+              href={getWhatsAppUrl(
+                'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to reserve a dining table or enquire about restaurant menu.'
+              )}
               target="_blank"
               rel="noreferrer"
               className="px-6 py-4 bg-[#042A30] border border-[#C9A24B]/45 hover:bg-[#0A3E47] text-[#E2C578] text-xs uppercase tracking-[0.2em] rounded-sm inline-flex items-center gap-2 transition-colors"

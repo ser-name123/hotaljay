@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { fetchCatalog } from './lib/api';
 import type { InquiryType, QuickSearchState, Room, Testimonial } from './types';
@@ -12,12 +12,14 @@ import { InquiryModal } from './components/InquiryModal';
 import { PalaceLoader } from './components/PalaceLoader';
 import { PageTransition, ScrollProgressBar } from './components/MotionPrimitives';
 import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
 import { StaysPage } from './pages/StaysPage';
 import { DiningPage } from './pages/DiningPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { WeddingsPage } from './pages/WeddingsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 function getDefaultDates() {
   const tomorrow = new Date();
@@ -69,6 +71,14 @@ function AnimatedRoutes({
                 onReserveFromHero={onReserveFromHero}
                 onSelectRoomToBook={onSelectRoomToBook}
               />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <PageTransition>
+              <AboutPage onOpenBooking={onReserveFromHero} />
             </PageTransition>
           }
         />
@@ -132,7 +142,14 @@ function AnimatedRoutes({
             </PageTransition>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="*"
+          element={
+            <PageTransition>
+              <NotFoundPage />
+            </PageTransition>
+          }
+        />
       </Routes>
     </AnimatePresence>
   );

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hotaljay.vercel.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/about</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/stays</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/dining</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/experiences</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/weddings</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/gallery</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hotaljay.vercel.app/contact</loc>
+    <priority>0.85</priority>
+  </url>
+</urlset>

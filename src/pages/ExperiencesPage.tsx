@@ -15,6 +15,8 @@
 import { PageHero } from '../components/PageHero';
 import { ExperiencesSection } from '../components/ExperiencesSection';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
+import { usePageSeo } from '../lib/seo';
 
 interface ExperiencesPageProps {
   onOpenExperienceInquiry: (experience: string) => void;
@@ -105,6 +107,13 @@ const GUEST_JOURNEYS = [
 ];
 
 export function ExperiencesPage({ onOpenExperienceInquiry }: ExperiencesPageProps) {
+  usePageSeo({
+    title: 'Resort & Facilities Near Khatu Shyam Ji, Reengus — Hotel Jay Palace',
+    description:
+      'Explore open garden lawns, illuminated rooftop evenings, family dining, and welcoming resort facilities at Hotel Jay Palace on N.H.-52, Reengus, near Khatu Shyam Ji Temple.',
+    path: '/experiences',
+  });
+
   return (
     <>
       {/* 1. Sunlit Garden PageHero */}
@@ -324,14 +333,16 @@ export function ExperiencesPage({ onOpenExperienceInquiry }: ExperiencesPageProp
               <span>Customize My Itinerary</span>
             </button>
             <a
-              href="tel:+919829012345"
+              href={HOTEL_INFO.phoneHref}
               className="px-6 py-4 border border-[#C9A24B]/45 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.2em] rounded-sm inline-flex items-center gap-2 transition-colors"
             >
               <Phone className="w-4 h-4 text-[#E2C578]" />
-              <span>Call Desk</span>
+              <span>Call {HOTEL_INFO.phoneDisplay}</span>
             </a>
             <a
-              href="https://wa.me/919829012345?text=Hello%20Hotel%20Jay%20Palace%20Concierge%2C%20I%20would%20like%20to%20plan%20an%20experience."
+              href={getWhatsAppUrl(
+                'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to enquire about resort facilities and stay options.'
+              )}
               target="_blank"
               rel="noreferrer"
               className="px-6 py-4 bg-[#042A30] border border-[#C9A24B]/45 hover:bg-[#0A3E47] text-[#E2C578] text-xs uppercase tracking-[0.2em] rounded-sm inline-flex items-center gap-2 transition-colors"

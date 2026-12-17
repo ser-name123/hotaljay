@@ -1,8 +1,9 @@
-﻿import { useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Calendar, ChevronDown, Sparkles, Users } from 'lucide-react';
+import { Calendar, ChevronDown, MessageCircle, Phone, Sparkles, Users } from 'lucide-react';
 import type { QuickSearchState, Room } from '../types';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
 import { ArchEmblem } from './ArchEmblem';
 import { LUXURY_EASE } from './MotionPrimitives';
 
@@ -74,7 +75,7 @@ export function HeroSection({
               transition={{ duration: 0.8, delay: 0.25 }}
               className="w-8 h-px bg-[#C9A24B]/70 origin-right"
             />
-            <span>Hotel • Restaurant • Resort</span>
+            <span>Hotel • Resort • Restaurant • Weddings &amp; Events</span>
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
@@ -88,11 +89,11 @@ export function HeroSection({
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.15, ease: LUXURY_EASE }}
-          className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-[#FAF6EF] leading-[1.08] tracking-tight"
+          className="font-serif text-4xl sm:text-6xl lg:text-[68px] font-medium text-[#FAF6EF] leading-[1.08] tracking-tight"
         >
-          Welcome to Hotel Jay Palace
+          Stay Near Khatu Shyam Ji
           <span className="block italic text-[#E2C578] font-normal mt-1">
-            Royal Comfort, Warm Hospitality
+            Hotel, Resort &amp; Family Restaurant
           </span>
         </motion.h1>
 
@@ -100,29 +101,42 @@ export function HeroSection({
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.3, ease: LUXURY_EASE }}
-          className="mt-6 max-w-2xl mx-auto text-sm sm:text-base text-[#FAF6EF]/85 font-light leading-relaxed"
+          className="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-[#FAF6EF]/85 font-light leading-relaxed"
         >
-          Experience illuminated heritage architecture, modern luxury suites, an air-conditioned
-          family dining hall, open-air garden lawns, and an enchanting rooftop terrace.
+          Conveniently located on N.H.-52, Opp. Bawdi ka Balaji, Reengus, Sikar — welcoming
+          devotees, families, and travellers with comfortable A.C. rooms, dining, open lawns &amp;
+          celebrations.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.45, ease: LUXURY_EASE }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
         >
-          <Link
-            to="/stays"
-            className="btn-gold-shimmer px-7 py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm transition-all shadow-lg hover:-translate-y-0.5"
+          <a
+            href={HOTEL_INFO.phoneHref}
+            className="btn-gold-shimmer px-6 py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm transition-all shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2"
           >
-            Explore Suites &amp; Villas
-          </Link>
+            <Phone className="w-4 h-4" />
+            <span>Call {HOTEL_INFO.phoneDisplay}</span>
+          </a>
+          <a
+            href={getWhatsAppUrl(
+              'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to enquire about room availability.'
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="px-6 py-3.5 bg-[#042A30]/85 hover:bg-[#0A3E47] border border-[#C9A24B]/55 text-[#E2C578] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp Enquiry</span>
+          </a>
           <Link
             to="/weddings"
-            className="px-7 py-3.5 border border-[#FAF6EF]/40 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.22em] font-medium rounded-sm backdrop-blur-sm transition-all hover:-translate-y-0.5"
+            className="px-6 py-3.5 border border-[#FAF6EF]/40 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.2em] font-medium rounded-sm backdrop-blur-sm transition-all hover:-translate-y-0.5"
           >
-            Destination Weddings
+            Weddings &amp; Events
           </Link>
         </motion.div>
       </motion.div>
@@ -211,8 +225,8 @@ export function HeroSection({
             </button>
           </div>
           <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#FAF6EF]/70">
-            <span>Best Rate Guaranteed • Complimentary Artisanal Breakfast &amp; Hi-Tea</span>
-            <span className="text-[#E2C578]">Instant Confirmation via Supabase Concierge</span>
+            <span>N.H.-52, Opp. Bawdi ka Balaji, Reengus • Near Khatu Shyam Ji Temple</span>
+            <span className="text-[#E2C578]">24×7 Open • Direct Room &amp; Event Enquiries</span>
           </div>
         </div>
       </motion.div>

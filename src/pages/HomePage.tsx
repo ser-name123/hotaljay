@@ -2,20 +2,26 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  BedDouble,
   Car,
   Compass,
   Crown,
+  ExternalLink,
   Flower2,
-  Gift,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
   Quote,
   Sparkles,
   Star,
   UtensilsCrossed,
-  Waves,
   Wifi,
 } from 'lucide-react';
 import type { QuickSearchState, Room, Testimonial } from '../types';
 import { formatINR } from '../lib/api';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
+import { usePageSeo } from '../lib/seo';
 import { HeroSection } from '../components/HeroSection';
 import { StorySection } from '../components/StorySection';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
@@ -38,65 +44,29 @@ const HIGHLIGHTS = [
     eyebrow: 'Restaurant & Garden Dining',
     title: 'Indoor & Open-Air Dining',
     description:
-      'Enjoy authentic Rajasthani thalis, North Indian & multi-cuisine favourites in our air-conditioned dining hall or beneath the stars on our garden lawn.',
+      'Enjoy fresh Rajasthani thalis, North Indian & multi-cuisine family meals in our air-conditioned dining hall or open-air garden seating.',
     image: '/images/dining-royal.jpg',
-    cta: 'Explore Dining',
+    cta: 'Explore Restaurant',
   },
   {
     to: '/experiences',
     icon: Compass,
-    eyebrow: 'Palace Evenings & Leisure',
-    title: 'Rooftop & Garden Evenings',
+    eyebrow: 'Resort & Open Areas',
+    title: 'Lawns & Rooftop Evenings',
     description:
-      'Unwind with evening tea on our manicured lawns, illuminated rooftop terrace gatherings, and peaceful family moments away from city noise.',
+      'Relax on our manicured green lawns, enjoy evening tea on the illuminated rooftop terrace, and unwind in a peaceful environment on N.H.-52.',
     image: '/images/experience-safari.jpg',
-    cta: 'Explore Experiences',
+    cta: 'Explore Resort',
   },
   {
     to: '/weddings',
     icon: Crown,
-    eyebrow: 'Celebrations & Events',
+    eyebrow: 'Weddings & Events',
     title: 'Weddings & Family Gatherings',
     description:
-      'Host unforgettable weddings, ring ceremonies, birthday parties, and family banquets across our illuminated palace lawns and indoor hall.',
+      'Host wedding functions, engagements, receptions, anniversaries, and birthday celebrations with indoor & outdoor spaces at Hotel Jay Palace.',
     image: '/images/wedding-courtyard.jpg',
-    cta: 'Explore Weddings',
-  },
-];
-
-const PACKAGES = [
-  {
-    badge: 'Most Popular',
-    title: 'Weekend Palace Stay',
-    duration: '2 Nights • Executive Heritage Room',
-    price: 6800,
-    perks: [
-      'Complimentary Morning Breakfast & Evening Tea',
-      '15% Privilege on Fine Dining Hall & Garden Orders',
-      'Free Spacious Parking & High-Speed Wi-Fi',
-    ],
-  },
-  {
-    badge: 'Family Favourite',
-    title: 'Royal Suite Getaway',
-    duration: '2 Nights • Jay Palace Royal Suite',
-    price: 9900,
-    perks: [
-      'Spacious King Suite with Designer Lounge Sofa',
-      'One Complimentary Family Rajasthani Dinner',
-      'Flexible Early Check-In (Subject to Availability)',
-    ],
-  },
-  {
-    badge: 'Celebration Special',
-    title: 'Family Celebration Stay',
-    duration: '2 Nights • Family Celebration Suite',
-    price: 13500,
-    perks: [
-      'Spacious Family Suite for up to 5 Guests',
-      'Private Garden Table Setup for Family Dinner',
-      'Dedicated Front Desk & Event Coordination',
-    ],
+    cta: 'Plan Your Event',
   },
 ];
 
@@ -104,44 +74,44 @@ const AMENITIES = [
   {
     icon: Sparkles,
     title: 'Illuminated Rooftop Terrace',
-    desc: 'Open-air rooftop lounge with glowing evening lights and tranquil views.',
+    desc: 'Open-air evening terrace with glowing architectural lights.',
   },
   {
     icon: UtensilsCrossed,
-    title: 'AC Fine Dining Hall',
-    desc: 'Spacious family restaurant with signature teal seating and fresh cuisine.',
+    title: 'A.C. Family Restaurant',
+    desc: 'Comfortable indoor dining hall serving freshly prepared meals.',
   },
   {
     icon: Flower2,
-    title: 'Manicured Garden Lawns',
-    desc: 'Lush green outdoor seating ideal for evening chai, dinners & events.',
+    title: 'Open Garden Lawns',
+    desc: 'Green manicured lawns for evening leisure, dining & celebrations.',
   },
   {
     icon: Crown,
-    title: 'Modern Marble Bathrooms',
-    desc: 'Spotless slate & marble rain-shower baths with premium toiletries.',
+    title: 'Modern Attached Baths',
+    desc: 'Clean, well-maintained marble & slate rain-shower bathrooms.',
   },
   {
     icon: Car,
-    title: 'Spacious Free Parking',
-    desc: 'Safe, well-lit on-site parking right in front of the palace entrance.',
+    title: 'Spacious On-Site Parking',
+    desc: 'Convenient, well-lit parking right off N.H.-52 in front of the hotel.',
   },
   {
     icon: Wifi,
-    title: 'Smart TVs & High-Speed Wi-Fi',
-    desc: 'Modern in-room smart entertainment, minibars & seamless connectivity.',
+    title: 'A.C. Rooms, TV & Wi-Fi',
+    desc: 'Comfortable air-conditioned rooms with LED TVs & Wi-Fi.',
   },
 ];
 
 const GALLERY_PREVIEW = [
   { src: '/images/hero-palace.jpg', label: 'Illuminated Palace Facade', span: 'md:col-span-2 md:row-span-2' },
-  { src: '/images/palace-day.jpg', label: 'Grand Daytime Entrance', span: '' },
-  { src: '/images/gallery-night-facade.jpg', label: 'Golden Night Lights', span: '' },
-  { src: '/images/suite-royal.jpg', label: 'Luxury Royal Suite', span: '' },
-  { src: '/images/dining-royal.jpg', label: 'Fine Dining Restaurant', span: '' },
-  { src: '/images/gallery-terrace.jpg', label: 'Rooftop & Garden Lawns', span: 'md:col-span-2' },
-  { src: '/images/gallery-suite-night.jpg', label: 'Evening Suite Ambience', span: '' },
-  { src: '/images/garden-dining.jpg', label: 'Open-Air Garden Dining', span: '' },
+  { src: '/images/palace-day.jpg', label: 'Daytime Entrance on N.H.-52', span: '' },
+  { src: '/images/gallery-night-facade.jpg', label: 'Evening Rooftop Lights', span: '' },
+  { src: '/images/suite-royal.jpg', label: 'Jay Palace Royal Suite', span: '' },
+  { src: '/images/dining-royal.jpg', label: 'Family Dining Hall', span: '' },
+  { src: '/images/gallery-terrace.jpg', label: 'Open Garden & Lawns', span: 'md:col-span-2' },
+  { src: '/images/gallery-suite-night.jpg', label: 'Modern A.C. Room', span: '' },
+  { src: '/images/garden-dining.jpg', label: 'Outdoor Lawn Seating', span: '' },
 ];
 
 export function HomePage({
@@ -153,11 +123,18 @@ export function HomePage({
   onReserveFromHero,
   onSelectRoomToBook,
 }: HomePageProps) {
+  usePageSeo({
+    title: 'Hotel Jay Palace — Hotel, Resort & Restaurant Near Khatu Shyam Ji, Reengus',
+    description:
+      'Stay near Khatu Shyam Ji Temple at Hotel Jay Palace on N.H.-52, Opp. Bawdi ka Balaji, Reengus, Sikar, Rajasthan. A.C. rooms, family restaurant, open lawns & wedding venue.',
+    path: '/',
+  });
+
   const featuredRooms = rooms.slice(0, 3);
 
   return (
     <>
-      {/* 1. Cinematic Hero + Quick Booking Bar */}
+      {/* 1. Hero Banner + Quick Booking Enquiry Bar */}
       <HeroSection
         rooms={rooms}
         search={search}
@@ -165,27 +142,67 @@ export function HomePage({
         onReserveFromHero={onReserveFromHero}
       />
 
-      {/* 2. Heritage Story & Animated Counters */}
+      {/* 2. Quick Actions Strip (Call Now | Room Enquiry | Wedding Enquiry | Get Directions) */}
+      <section className="bg-[#042A30] border-y border-[#C9A24B]/30 py-4">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <a
+              href={HOTEL_INFO.phoneHref}
+              className="flex items-center justify-center gap-2.5 py-3 px-4 rounded-sm bg-[#021C20]/80 hover:bg-[#06363E] border border-[#C9A24B]/30 text-[#FAF6EF] text-xs uppercase tracking-[0.18em] font-medium transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#E2C578] shrink-0" />
+              <span>Call Now</span>
+            </a>
+            <button
+              type="button"
+              onClick={onReserveFromHero}
+              className="flex items-center justify-center gap-2.5 py-3 px-4 rounded-sm bg-[#021C20]/80 hover:bg-[#06363E] border border-[#C9A24B]/30 text-[#FAF6EF] text-xs uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer"
+            >
+              <BedDouble className="w-4 h-4 text-[#E2C578] shrink-0" />
+              <span>Room Enquiry</span>
+            </button>
+            <Link
+              to="/weddings"
+              className="flex items-center justify-center gap-2.5 py-3 px-4 rounded-sm bg-[#021C20]/80 hover:bg-[#06363E] border border-[#C9A24B]/30 text-[#FAF6EF] text-xs uppercase tracking-[0.18em] font-medium transition-colors"
+            >
+              <Crown className="w-4 h-4 text-[#E2C578] shrink-0" />
+              <span>Wedding Enquiry</span>
+            </Link>
+            <a
+              href={HOTEL_INFO.mapsQueryUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-2.5 py-3 px-4 rounded-sm bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
+            >
+              <Navigation className="w-4 h-4 shrink-0" />
+              <span>Get Directions</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Brand Introduction & Location USP */}
       <StorySection />
 
-      {/* 3. Featured Sanctuaries Preview */}
-      <section className="py-24 bg-[#F1E9DC]/75 border-y border-[#042A30]/10">
+      {/* 4. Room Categories Preview */}
+      <section className="py-20 sm:py-24 bg-[#F1E9DC]/75 border-y border-[#042A30]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-3">
                 <span className="w-8 h-px bg-[#C9A24B]" />
-                <span>Private Sanctuaries</span>
+                <span>Rooms &amp; Stay</span>
               </div>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30]">
-                Featured <span className="italic text-[#9A7524] font-normal">Suites &amp; Villas</span>
+                Comfortable Rooms Near{' '}
+                <span className="italic text-[#9A7524] font-normal">Khatu Shyam Ji</span>
               </h2>
             </div>
             <Link
               to="/stays"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#042A30] hover:text-[#9A7524] font-semibold transition-colors"
             >
-              <span>View All Accommodations</span>
+              <span>View All Room Categories</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -193,7 +210,7 @@ export function HomePage({
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-[430px] bg-white/60 rounded-sm animate-pulse" />
+                <div key={i} className="h-[420px] bg-white/60 rounded-sm animate-pulse" />
               ))}
             </div>
           ) : (
@@ -210,18 +227,17 @@ export function HomePage({
                   <div className="relative h-64 overflow-hidden">
                     <img
                       src={room.image_url}
-                      alt={room.name}
+                      alt={`${room.name} at Hotel Jay Palace Reengus`}
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#021C20]/75 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 px-2.5 py-1 bg-[#042A30]/90 text-[#E2C578] text-[10px] uppercase tracking-[0.2em] rounded-sm">
-                      {room.category}
-                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#021C20]/80 via-transparent to-transparent" />
                     <div className="absolute bottom-3 right-4 text-right">
-                      <span className="font-serif text-2xl text-[#E2C578] font-semibold">
-                        {formatINR(room.price_per_night)}
+                      <span className="font-serif text-xl text-[#E2C578] font-semibold">
+                        {room.price_per_night > 0
+                          ? `${formatINR(room.price_per_night)} / night`
+                          : 'Enquire for Tariff'}
                       </span>
-                      <span className="text-[11px] text-[#FAF6EF]/80"> / night</span>
                     </div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
@@ -231,15 +247,25 @@ export function HomePage({
                         {room.tagline}
                       </p>
                     </div>
-                    <div className="mt-5 pt-4 border-t border-[#042A30]/10 flex items-center justify-between">
-                      <span className="text-xs text-[#6B7678]">{room.size_sqft} sq.ft</span>
+                    <div className="mt-5 pt-4 border-t border-[#042A30]/10 flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onSelectRoomToBook(room)}
-                        className="text-[11px] uppercase tracking-[0.2em] text-[#042A30] hover:text-[#9A7524] font-semibold cursor-pointer"
+                        className="text-[11px] uppercase tracking-[0.18em] text-[#042A30] hover:text-[#9A7524] font-semibold cursor-pointer"
                       >
-                        Reserve →
+                        Check Availability →
                       </button>
+                      <a
+                        href={getWhatsAppUrl(
+                          `Hello Hotel Jay Palace (Reengus), I would like to enquire about ${room.name}.`
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-[#9A7524] hover:text-[#042A30] font-semibold"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>WhatsApp</span>
+                      </a>
                     </div>
                   </div>
                 </motion.article>
@@ -249,17 +275,17 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 4. Explore Palace Worlds (Dining, Experiences, Weddings) */}
-      <section className="py-24 bg-[#042A30] text-[#FAF6EF]">
+      {/* 5. Restaurant, Resort & Weddings Preview */}
+      <section className="py-20 sm:py-24 bg-[#042A30] text-[#FAF6EF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#E2C578] mb-3">
               <span className="w-8 h-px bg-[#C9A24B]" />
-              <span>The Palace World</span>
+              <span>Hotel • Resort • Restaurant • Events</span>
               <span className="w-8 h-px bg-[#C9A24B]" />
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl">
-              Crafted Beyond <span className="italic text-[#E2C578] font-normal">Expectations</span>
+              Everything Under <span className="italic text-[#E2C578] font-normal">One Roof</span>
             </h2>
           </div>
 
@@ -276,6 +302,7 @@ export function HomePage({
                       <img
                         src={item.image}
                         alt={item.title}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#021C20] via-transparent to-transparent" />
@@ -304,80 +331,18 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 5. Signature Offers & Royal Packages */}
-      <section className="py-24 bg-[#FAF6EF]">
+      {/* 6. Resort Facilities & Amenities */}
+      <section className="py-20 bg-[#F1E9DC]/80 border-y border-[#042A30]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-3">
               <span className="w-8 h-px bg-[#C9A24B]" />
-              <span>Curated Offers</span>
+              <span>Property Facilities</span>
               <span className="w-8 h-px bg-[#C9A24B]" />
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30]">
-              Exclusive <span className="italic text-[#9A7524] font-normal">Palace Escapes</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-[#5A6668] font-light">
-              Thoughtfully tailored multi-night stays combining suites, fine dining, spa rituals,
-              and private Aravalli experiences.
-            </p>
-          </div>
-
-          <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            {PACKAGES.map((pkg) => (
-              <StaggerItem key={pkg.title}>
-                <div className="h-full p-7 sm:p-8 bg-white border border-[#042A30]/12 hover:border-[#C9A24B]/70 rounded-sm shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#042A30] text-[#E2C578] text-[10px] uppercase tracking-[0.2em] rounded-sm">
-                        <Gift className="w-3 h-3" />
-                        {pkg.badge}
-                      </span>
-                      <span className="text-xs text-[#6B7678]">{pkg.duration}</span>
-                    </div>
-                    <h3 className="font-serif text-3xl text-[#042A30]">{pkg.title}</h3>
-                    <div className="mt-3 pb-4 border-b border-[#042A30]/10">
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#6B7678]">
-                        Starting From{' '}
-                      </span>
-                      <span className="font-serif text-3xl text-[#9A7524] font-semibold ml-1">
-                        {formatINR(pkg.price)}
-                      </span>
-                    </div>
-                    <ul className="mt-5 space-y-2.5 text-sm text-[#4F5D5F] font-light">
-                      {pkg.perks.map((perk) => (
-                        <li key={perk} className="flex items-start gap-2">
-                          <Sparkles className="w-3.5 h-3.5 text-[#C9A24B] shrink-0 mt-1" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={onReserveFromHero}
-                    className="btn-gold-shimmer mt-7 w-full py-3.5 bg-[#042A30] hover:bg-[#0A3E47] text-[#E2C578] text-[11px] uppercase tracking-[0.22em] font-semibold rounded-sm transition-all cursor-pointer"
-                  >
-                    Reserve This Package
-                  </button>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
-      {/* 6. Resort Amenities & Royal Facilities */}
-      <section className="py-20 sm:py-24 bg-[#F1E9DC]/80 border-y border-[#042A30]/10">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-3">
-              <span className="w-8 h-px bg-[#C9A24B]" />
-              <span>Palace Amenities</span>
-              <span className="w-8 h-px bg-[#C9A24B]" />
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30]">
-              Crafted for <span className="italic text-[#9A7524] font-normal">Effortless Comfort</span>
+              Designed for{' '}
+              <span className="italic text-[#9A7524] font-normal">Comfortable Stays</span>
             </h2>
           </div>
 
@@ -404,14 +369,14 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 7. Visual Glimpses Editorial Mosaic */}
-      <section className="py-24 bg-[#FAF6EF]">
+      {/* 7. Property & Event Photo Gallery Strip */}
+      <section className="py-20 sm:py-24 bg-[#FAF6EF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-3">
                 <span className="w-8 h-px bg-[#C9A24B]" />
-                <span>Visual Chronicle</span>
+                <span>Property Gallery</span>
               </div>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30]">
                 Inside <span className="italic text-[#9A7524] font-normal">Hotel Jay Palace</span>
@@ -421,7 +386,7 @@ export function HomePage({
               to="/gallery"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#042A30] hover:text-[#9A7524] font-semibold transition-colors"
             >
-              <span>View Full Gallery</span>
+              <span>View Full Gallery &amp; Videos</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -436,6 +401,7 @@ export function HomePage({
                 <img
                   src={item.src}
                   alt={item.label}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#021C20]/75 via-transparent to-transparent" />
@@ -448,17 +414,87 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 8. Guest Testimonials */}
-      <section className="py-24 bg-[#F1E9DC]/75 border-t border-[#042A30]/10">
+      {/* 8. Location Advantage & Embedded Google Map */}
+      <section className="py-20 sm:py-24 bg-[#F1E9DC]/75 border-y border-[#042A30]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <Reveal direction="right" className="lg:col-span-5 space-y-5">
+              <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold">
+                <span className="w-8 h-px bg-[#C9A24B]" />
+                <span>Prime Highway Location</span>
+              </div>
+              <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30] leading-tight">
+                Conveniently Near{' '}
+                <span className="italic text-[#9A7524] font-normal">Khatu Shyam Ji Temple</span>
+              </h2>
+              <p className="text-sm sm:text-[15px] text-[#4F5D5F] font-light leading-relaxed">
+                Located right on <strong>N.H.-52, opposite Bawdi ka Balaji in Reengus</strong>,
+                Hotel Jay Palace is a peaceful, easy-to-reach stay and dining destination for
+                families visiting Khatu Shyam Ji Temple or travelling through Sikar district.
+              </p>
+
+              <div className="p-5 bg-white border border-[#042A30]/12 rounded-sm space-y-3 text-sm">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-[#C9A24B] shrink-0 mt-1" />
+                  <span className="text-[#042A30] font-medium">{HOTEL_INFO.address}</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-[#C9A24B] shrink-0" />
+                  <a
+                    href={HOTEL_INFO.phoneHref}
+                    className="text-[#042A30] hover:text-[#9A7524] font-semibold"
+                  >
+                    {HOTEL_INFO.phoneDisplay} ({HOTEL_INFO.availability})
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href={HOTEL_INFO.mapsQueryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-gold-shimmer px-6 py-3.5 bg-[#042A30] hover:bg-[#0A3E47] text-[#E2C578] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center gap-2"
+                >
+                  <Navigation className="w-4 h-4" />
+                  <span>Get Directions</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <Link
+                  to="/contact"
+                  className="px-6 py-3.5 border border-[#042A30]/25 hover:border-[#C9A24B] text-[#042A30] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center gap-2"
+                >
+                  <span>Contact Desk</span>
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal direction="left" delay={0.1} className="lg:col-span-7">
+              <div className="rounded-sm overflow-hidden border border-[#042A30]/15 shadow-xl bg-white h-[360px] sm:h-[420px]">
+                <iframe
+                  title="Hotel Jay Palace Reengus Location Map"
+                  src={HOTEL_INFO.mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Guest Testimonials */}
+      <section className="py-20 sm:py-24 bg-[#FAF6EF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-3">
               <span className="w-8 h-px bg-[#C9A24B]" />
-              <span>Guest Reflections</span>
+              <span>Guest Experiences</span>
               <span className="w-8 h-px bg-[#C9A24B]" />
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#042A30]">
-              Stories Shared by Our <span className="italic text-[#9A7524] font-normal">Patrons</span>
+              What Our Guests <span className="italic text-[#9A7524] font-normal">Say</span>
             </h2>
           </div>
 
@@ -492,12 +528,13 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 9. Full-Bleed Royal Invitation CTA Banner */}
-      <section className="relative py-24 sm:py-32 bg-[#021C20] text-[#FAF6EF] overflow-hidden">
+      {/* 10. Full-Bleed Wedding & Stay Invitation CTA */}
+      <section className="relative py-20 sm:py-28 bg-[#021C20] text-[#FAF6EF] overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/images/wedding-courtyard.jpg"
-            alt="Hotel Jay Palace Twilight Invitation"
+            alt="Hotel Jay Palace Illuminated Evening View"
+            loading="lazy"
             className="w-full h-full object-cover opacity-30"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#042A30]/85 via-[#021C20]/80 to-[#021C20]" />
@@ -507,16 +544,16 @@ export function HomePage({
           <div className="inline-flex flex-col items-center">
             <ArchEmblem className="w-10 h-10 text-[#E2C578] mb-2 animate-float-slow" />
             <span className="text-[11px] uppercase tracking-[0.3em] text-[#E2C578]">
-              Begin Your Royal Sojourn
+              Hotel Jay Palace • Reengus
             </span>
           </div>
           <h2 className="font-serif text-4xl sm:text-6xl leading-[1.08]">
-            Your Private Sanctuary{' '}
-            <span className="italic text-[#E2C578] font-normal">Awaits</span>
+            Plan Your Stay or{' '}
+            <span className="italic text-[#E2C578] font-normal">Celebration Today</span>
           </h2>
           <p className="text-sm sm:text-base text-[#FAF6EF]/80 font-light max-w-2xl mx-auto leading-relaxed">
-            Whether it is an unhurried weekend escape, an intimate fine-dining celebration, or a
-            grand three-day royal wedding, our concierge crafts every moment to perfection.
+            Whether visiting Khatu Shyam Ji Temple for darshan, enjoying a meal on N.H.-52, or
+            hosting a family wedding, our team is ready to welcome you 24×7.
           </p>
           <div className="pt-3 flex flex-wrap items-center justify-center gap-4">
             <button
@@ -524,13 +561,13 @@ export function HomePage({
               onClick={onReserveFromHero}
               className="btn-gold-shimmer px-8 py-4 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm transition-all shadow-lg cursor-pointer"
             >
-              Reserve Your Stay
+              Room Enquiry
             </button>
             <Link
               to="/weddings"
               className="px-8 py-4 border border-[#FAF6EF]/40 hover:border-[#E2C578] text-[#FAF6EF] hover:text-[#E2C578] text-xs uppercase tracking-[0.22em] font-medium rounded-sm backdrop-blur-sm transition-all"
             >
-              Plan a Royal Wedding
+              Plan Your Event
             </Link>
           </div>
         </Reveal>

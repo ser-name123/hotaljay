@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, CheckCircle2, Sparkles, X } from 'lucide-react';
+import { Calendar, CheckCircle2, MessageCircle, Sparkles, X } from 'lucide-react';
 import type { BookingConfirmation, QuickSearchState, Room } from '../types';
 import { formatINR, submitBooking } from '../lib/api';
+import { getWhatsAppUrl } from '../lib/hotelInfo';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -131,9 +132,11 @@ export function BookingModal({ isOpen, rooms, initialSearch, onClose }: BookingM
                   </span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-[#042A30]/10">
-                  <span className="text-[#5A6668]">Estimated Total</span>
-                  <span className="font-serif text-xl font-semibold text-[#042A30]">
-                    {formatINR(confirmation.estimated_total)}
+                  <span className="text-[#5A6668]">Tariff</span>
+                  <span className="font-serif text-lg font-semibold text-[#042A30]">
+                    {confirmation.estimated_total > 0
+                      ? formatINR(confirmation.estimated_total)
+                      : 'Confirmed by Front Desk'}
                   </span>
                 </div>
               </div>
@@ -163,7 +166,8 @@ export function BookingModal({ isOpen, rooms, initialSearch, onClose }: BookingM
                 >
                   {rooms.map((r) => (
                     <option key={r.slug} value={r.slug}>
-                      {r.name} — {formatINR(r.price_per_night)} / night
+                      {r.name}
+                      {r.price_per_night > 0 ? ` — ${formatINR(r.price_per_night)} / night` : ' — Enquire for Tariff'}
                     </option>
                   ))}
                 </select>
@@ -283,26 +287,40 @@ export function BookingModal({ isOpen, rooms, initialSearch, onClose }: BookingM
                 />
               </div>
 
-              {/* Price Summary */}
-              <div className="p-4 bg-[#042A30] text-[#FAF6EF] rounded-sm flex items-center justify-between">
+              {/* Summary Strip */}
+              <div className="p-4 bg-[#042A30] text-[#FAF6EF] rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="text-xs text-[#FAF6EF]/80">
                   {totalNights} {totalNights === 1 ? 'Night' : 'Nights'} × {roomsCount}{' '}
-                  {roomsCount === 1 ? 'Suite' : 'Suites'} (excl. taxes)
+                  {roomsCount === 1 ? 'Room' : 'Rooms'} • {guests}{' '}
+                  {guests === 1 ? 'Guest' : 'Guests'}
                 </div>
-                <div className="font-serif text-2xl text-[#E2C578] font-semibold">
-                  {formatINR(estimatedTotal)}
+                <div className="font-serif text-lg sm:text-xl text-[#E2C578] font-semibold">
+                  {estimatedTotal > 0 ? formatINR(estimatedTotal) : 'Best Direct Tariff on Confirmation'}
                 </div>
               </div>
 
               {error && <p className="text-xs text-red-600">{error}</p>}
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] disabled:opacity-60 text-[#042A30] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm transition-all cursor-pointer"
-              >
-                {submitting ? 'Confirming Reservation...' : 'Confirm Reservation Request'}
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-gold-shimmer w-full py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] disabled:opacity-60 text-[#042A30] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm transition-all cursor-pointer"
+                >
+                  {submitting ? 'Submitting...' : 'Check Availability'}
+                </button>
+                <a
+                  href={getWhatsAppUrl(
+                    `Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to check room availability for ${selectedRoom?.name || 'a room'} from ${checkIn} to ${checkOut} for ${guests} guest(s).`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-3.5 bg-[#042A30] hover:bg-[#0A3E47] text-[#E2C578] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm transition-all inline-flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+              </div>
             </form>
           )}
         </div>

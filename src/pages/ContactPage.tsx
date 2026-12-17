@@ -5,85 +5,98 @@ import {
   Clock,
   Crown,
   ExternalLink,
-  Mail,
   MapPin,
   MessageCircle,
+  Navigation,
   Phone,
-  Plane,
   Send,
   Train,
   UtensilsCrossed,
 } from 'lucide-react';
 import type { InquiryType } from '../types';
 import { submitInquiry } from '../lib/api';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
+import { usePageSeo } from '../lib/seo';
 import { PageHero } from '../components/PageHero';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/MotionPrimitives';
 
 const QUICK_DESKS = [
   {
     icon: Phone,
-    eyebrow: '24×7 Front Desk',
-    title: 'Room Reservations',
-    value: '+91 98290 12345',
-    sub: 'Direct rates & instant confirmations',
-    href: 'tel:+919829012345',
+    eyebrow: '24×7 Open',
+    title: 'Room Enquiries',
+    value: HOTEL_INFO.phoneDisplay,
+    sub: 'Direct availability & tariff assistance',
+    href: HOTEL_INFO.phoneHref,
   },
   {
     icon: Crown,
     eyebrow: 'Celebrations Desk',
     title: 'Weddings & Events',
-    value: '+91 294 245 6789',
-    sub: 'Lawn recce, dates & banquet quotes',
-    href: 'tel:+912942456789',
+    value: HOTEL_INFO.phoneDisplay,
+    sub: 'Venue visits, dates & event quotes',
+    href: HOTEL_INFO.phoneHref,
   },
   {
     icon: UtensilsCrossed,
-    eyebrow: 'Restaurant & Lawns',
-    title: 'Dining Reservations',
-    value: '7:30 AM – 11:30 PM',
-    sub: 'AC hall, garden lawn & rooftop tables',
-    href: 'tel:+919829012345',
+    eyebrow: 'Family Restaurant',
+    title: 'Dining Enquiries',
+    value: 'Indoor & Garden Lawn',
+    sub: 'Table enquiries & group family meals',
+    href: getWhatsAppUrl(
+      'Hello Hotel Jay Palace (Reengus), I would like to enquire about dining and table availability.'
+    ),
+    external: true,
   },
   {
     icon: MessageCircle,
     eyebrow: 'Fastest Response',
-    title: 'WhatsApp Concierge',
+    title: 'WhatsApp Enquiry',
     value: 'Chat Instantly →',
-    sub: 'Quick quotes, photos & location pin',
-    href: 'https://wa.me/919829012345?text=Hello%20Hotel%20Jay%20Palace%20Concierge%2C%20I%20would%20like%20assistance.',
+    sub: 'Room, dining, wedding & location pin',
+    href: getWhatsAppUrl(
+      'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like assistance.'
+    ),
     external: true,
   },
 ];
 
 const TOPIC_OPTIONS: { label: string; type: InquiryType; topic: string }[] = [
-  { label: 'Room Stay', type: 'general', topic: 'Room Reservation Inquiry' },
-  { label: 'Wedding / Event', type: 'wedding', topic: 'Wedding & Celebration Inquiry' },
-  { label: 'Dining Table', type: 'dining', topic: 'Dining & Lawn Table Inquiry' },
-  { label: 'Property Tour', type: 'experience', topic: 'Private Palace & Lawn Tour' },
+  { label: 'Room Stay', type: 'general', topic: 'Room Availability Enquiry' },
+  { label: 'Wedding / Event', type: 'wedding', topic: 'Wedding & Event Enquiry' },
+  { label: 'Dining Table', type: 'dining', topic: 'Restaurant & Dining Enquiry' },
+  { label: 'Property Visit', type: 'experience', topic: 'Property & Lawn Site Visit' },
 ];
 
 const REACH_INFO = [
   {
     icon: Car,
-    title: 'By Road & Highway',
+    title: 'On N.H.-52 Highway (Reengus)',
     detail:
-      'Smooth highway access with generous, well-lit complimentary on-site parking right in front of Hotel Jay Palace.',
+      'Located directly on N.H.-52, opposite Bawdi ka Balaji in Reengus, with easy highway access and spacious on-site parking.',
+  },
+  {
+    icon: MapPin,
+    title: 'Near Khatu Shyam Ji Temple',
+    detail:
+      'A convenient stay and family dining stop for devotees travelling to and from Khatu Shyam Ji Temple in Sikar district.',
   },
   {
     icon: Train,
-    title: 'By Rail',
+    title: 'Via Reengus Railway Junction',
     detail:
-      'Conveniently connected to the nearest railway junction — our front desk can arrange reliable station pickup on request.',
-  },
-  {
-    icon: Plane,
-    title: 'By Air',
-    detail:
-      'Comfortable chauffeur-driven airport transfers available on prior reservation for families and wedding guests.',
+      'Reengus Junction connects Sikar, Jaipur, Delhi and major routes across Rajasthan — reach Hotel Jay Palace conveniently via N.H.-52.',
   },
 ];
 
 export function ContactPage() {
+  usePageSeo({
+    title: 'Contact & Location — Hotel Jay Palace, N.H.-52, Reengus Near Khatu Shyam Ji',
+    description:
+      'Contact Hotel Jay Palace at +91 83024 45555. Address: N.H.-52, Opp. Bawdi ka Balaji, Reengus, Near Khatu Shyam Ji, Sikar, Rajasthan. 24x7 Open. Get Google Maps directions.',
+    path: '/contact',
+  });
+
   const [selectedTopic, setSelectedTopic] = useState(TOPIC_OPTIONS[0]);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -103,7 +116,7 @@ export function ContactPage() {
       await submitInquiry({
         type: selectedTopic.type,
         fullName,
-        email,
+        email: email || 'guest-enquiry@hoteljaypalace.com',
         phone,
         preferredDate: preferredDate || undefined,
         guestCount: guestCount ? Number(guestCount) : undefined,
@@ -128,10 +141,10 @@ export function ContactPage() {
     <>
       {/* 1. Grand Daytime Entrance PageHero */}
       <PageHero
-        eyebrow="Concierge & Location"
+        eyebrow="Contact & Location • Reengus"
         title="Connect With"
         highlight="Hotel Jay Palace"
-        subtitle="Our 24×7 front desk, dining, and celebration specialists are at your service for room bookings, family dinners, and private palace tours."
+        subtitle="N.H.-52, Opp. Bawdi ka Balaji, Reengus, Near Khatu Shyam Ji, Sikar, Rajasthan • Call or WhatsApp +91 83024 45555 (24×7 Open)."
         imageUrl="/images/palace-day.jpg"
         breadcrumb="Contact"
       />
@@ -171,23 +184,23 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* 3. Main Concierge Form + Palace Direct Card */}
-      <section className="py-20 sm:py-28 bg-[#FAF6EF]">
+      {/* 3. Main Enquiry Form + Palace Direct Card */}
+      <section className="py-20 sm:py-24 bg-[#FAF6EF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Left: Elevated Palace Info Card */}
+            {/* Left: Verified Palace Address & Map Button Card */}
             <Reveal direction="right" className="lg:col-span-5 flex flex-col">
               <div className="flex-1 bg-[#042A30] text-[#FAF6EF] rounded-sm border border-[#C9A24B]/35 overflow-hidden shadow-2xl flex flex-col">
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src="/images/hero-palace.jpg"
-                    alt="Hotel Jay Palace Illuminated Exterior"
+                    alt="Hotel Jay Palace N.H.-52 Reengus Near Khatu Shyam Ji"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#042A30] via-[#042A30]/35 to-transparent" />
                   <div className="absolute bottom-4 left-6 right-6">
-                    <span className="text-[10px] uppercase tracking-[0.26em] text-[#E2C578]">
-                      Hotel • Restaurant • Resort
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-[#E2C578]">
+                      Hotel • Resort • Restaurant • Events
                     </span>
                     <h2 className="font-serif text-3xl text-[#FAF6EF]">Hotel Jay Palace</h2>
                   </div>
@@ -199,10 +212,10 @@ export function ContactPage() {
                       <MapPin className="w-4 h-4 text-[#E2C578] shrink-0 mt-1" />
                       <div>
                         <div className="text-[10px] uppercase tracking-[0.2em] text-[#E2C578] font-semibold">
-                          Palace Address
+                          Verified Address
                         </div>
-                        <p className="text-[#FAF6EF]/85 mt-0.5 font-light">
-                          Hotel Jay Palace, Heritage Hills Road, Rajasthan, India
+                        <p className="text-[#FAF6EF]/90 mt-0.5 font-light leading-relaxed">
+                          {HOTEL_INFO.address}
                         </p>
                       </div>
                     </div>
@@ -211,23 +224,14 @@ export function ContactPage() {
                       <Phone className="w-4 h-4 text-[#E2C578] shrink-0 mt-1" />
                       <div>
                         <div className="text-[10px] uppercase tracking-[0.2em] text-[#E2C578] font-semibold">
-                          Direct Phone Lines
+                          Direct Phone &amp; WhatsApp
                         </div>
-                        <p className="text-[#FAF6EF]/85 mt-0.5 font-light">
-                          +91 98290 12345 • +91 294 245 6789
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3.5">
-                      <Mail className="w-4 h-4 text-[#E2C578] shrink-0 mt-1" />
-                      <div>
-                        <div className="text-[10px] uppercase tracking-[0.2em] text-[#E2C578] font-semibold">
-                          Email Concierge
-                        </div>
-                        <p className="text-[#FAF6EF]/85 mt-0.5 font-light break-all">
-                          reservations@hoteljaypalace.com
-                        </p>
+                        <a
+                          href={HOTEL_INFO.phoneHref}
+                          className="text-[#FAF6EF] hover:text-[#E2C578] mt-0.5 font-medium inline-block"
+                        >
+                          {HOTEL_INFO.phoneDisplay}
+                        </a>
                       </div>
                     </div>
 
@@ -235,29 +239,43 @@ export function ContactPage() {
                       <Clock className="w-4 h-4 text-[#E2C578] shrink-0 mt-1" />
                       <div>
                         <div className="text-[10px] uppercase tracking-[0.2em] text-[#E2C578] font-semibold">
-                          Timings
+                          Availability
                         </div>
                         <p className="text-[#FAF6EF]/85 mt-0.5 font-light">
-                          Front Desk: 24×7 • Restaurant: 7:30 AM – 11:30 PM
+                          {HOTEL_INFO.availability} (Reception &amp; Guest Assistance)
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <a
-                    href="https://maps.google.com/?q=Hotel+Jay+Palace+Rajasthan"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full py-3.5 px-4 bg-[#021C20]/80 hover:bg-[#C9A24B] text-[#E2C578] hover:text-[#042A30] border border-[#C9A24B]/40 text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-all"
-                  >
-                    <span>Open Location in Google Maps</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  <div className="space-y-2.5">
+                    <a
+                      href={HOTEL_INFO.mapsQueryUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-gold-shimmer w-full py-3.5 px-4 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-all"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Get Directions on Google Maps</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={getWhatsAppUrl(
+                        'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), please share your exact location pin and details.'
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full py-3 px-4 bg-[#021C20]/80 hover:bg-[#021C20] text-[#E2C578] border border-[#C9A24B]/40 text-[11px] uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-all"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Request Pin on WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </Reveal>
 
-            {/* Right: Upgraded Inquiry Form */}
+            {/* Right: Upgraded Enquiry Form */}
             <Reveal
               direction="left"
               delay={0.08}
@@ -269,35 +287,35 @@ export function ContactPage() {
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="font-serif text-3xl sm:text-4xl text-[#042A30]">
-                    Thank You for Reaching Out
+                    Thank You for Your Enquiry
                   </h3>
                   <p className="text-sm text-[#4F5D5F] max-w-md mx-auto leading-relaxed">
-                    Your <strong>{selectedTopic.label}</strong> inquiry has been logged with our
-                    front desk. Our specialist will respond shortly.
+                    Your <strong>{selectedTopic.label}</strong> enquiry has been received by Hotel
+                    Jay Palace. Our team will reach out to you shortly.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="mt-2 px-7 py-3 bg-[#042A30] text-[#E2C578] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm cursor-pointer"
                   >
-                    Send Another Message
+                    Send Another Enquiry
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <span className="text-[11px] uppercase tracking-[0.26em] text-[#9A7524] font-semibold">
-                      Direct Message
+                      Direct Enquiry
                     </span>
                     <h3 className="font-serif text-3xl sm:text-4xl text-[#042A30] mt-1">
-                      Write to Our Concierge
+                      Send Us a Message
                     </h3>
                   </div>
 
                   {/* Topic Selector Pills */}
                   <div>
                     <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-2">
-                      Inquiry Type
+                      Enquiry Type
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {TOPIC_OPTIONS.map((opt) => {
@@ -331,7 +349,7 @@ export function ContactPage() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Rajesh Sharma"
-                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
+                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
                       />
                     </div>
                     <div>
@@ -343,19 +361,18 @@ export function ContactPage() {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXX XXXXX"
-                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none"
+                        placeholder="+91 XXXXX XXXXX"
+                        className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
-                      Email Address *
+                      Email Address (Optional)
                     </label>
                     <input
                       type="email"
-                      required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
@@ -382,7 +399,7 @@ export function ContactPage() {
                       <input
                         type="number"
                         min={1}
-                        max={1000}
+                        max={2000}
                         value={guestCount}
                         onChange={(e) => setGuestCount(e.target.value)}
                         placeholder="e.g. 4"
@@ -393,15 +410,15 @@ export function ContactPage() {
 
                   <div>
                     <label className="block text-[11px] uppercase tracking-[0.18em] text-[#5A6668] mb-1.5">
-                      How May We Assist You? *
+                      Message / Requirements *
                     </label>
                     <textarea
                       rows={4}
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share your travel dates, room preference, dining table time, or celebration details..."
-                      className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-sm outline-none resize-none"
+                      placeholder="Share your dates, room requirement, dining enquiry, or wedding details..."
+                      className="w-full px-4 py-3 bg-[#FAF6EF] border border-[#042A30]/15 focus:border-[#C9A24B] rounded-sm text-base sm:text-sm outline-none resize-none"
                     />
                   </div>
 
@@ -413,25 +430,36 @@ export function ContactPage() {
                     className="btn-gold-shimmer w-full sm:w-auto px-9 py-4 bg-[#042A30] hover:bg-[#0A3E47] disabled:opacity-60 text-[#E2C578] text-xs uppercase tracking-[0.22em] font-semibold rounded-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{submitting ? 'Sending...' : 'Send Concierge Inquiry'}</span>
+                    <span>{submitting ? 'Sending...' : 'Submit Enquiry'}</span>
                   </button>
                 </form>
               )}
             </Reveal>
           </div>
 
-          {/* 4. How to Reach Hotel Jay Palace */}
-          <div className="pt-14 border-t border-[#042A30]/12">
-            <div className="text-center max-w-2xl mx-auto mb-10">
+          {/* 4. Embedded Google Map + How to Reach Us */}
+          <div className="space-y-12 pt-10 border-t border-[#042A30]/12">
+            <div className="text-center max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#9A7524] font-semibold mb-2">
                 <span className="w-8 h-px bg-[#C9A24B]" />
-                <span>Arrivals &amp; Connectivity</span>
+                <span>Map &amp; Landmark Directions</span>
                 <span className="w-8 h-px bg-[#C9A24B]" />
               </div>
               <h3 className="font-serif text-4xl text-[#042A30]">
-                How to Reach{' '}
-                <span className="italic text-[#9A7524] font-normal">Hotel Jay Palace</span>
+                Reaching Hotel Jay Palace,{' '}
+                <span className="italic text-[#9A7524] font-normal">Reengus</span>
               </h3>
+              <p className="text-sm text-[#5A6668] font-light mt-2">{HOTEL_INFO.address}</p>
+            </div>
+
+            <div className="rounded-sm overflow-hidden border border-[#042A30]/15 shadow-xl bg-white h-[360px] sm:h-[420px]">
+              <iframe
+                title="Hotel Jay Palace Google Map — N.H.-52, Reengus, Near Khatu Shyam Ji"
+                src={HOTEL_INFO.mapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full border-0"
+              />
             </div>
 
             <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">

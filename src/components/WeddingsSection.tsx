@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Crown, HeartHandshake, Users } from 'lucide-react';
 
 interface WeddingsSectionProps {
@@ -7,19 +7,19 @@ interface WeddingsSectionProps {
 
 const VENUES = [
   {
-    name: 'Jay Palace Grand Garden Lawn',
-    capacity: 'Up to 500 Guests',
-    idealFor: 'Weddings, Receptions, Ring Ceremonies & Sangeet',
+    name: 'Open-Air Garden Lawn',
+    capacity: 'Enquire for Capacity',
+    idealFor: 'Wedding Functions, Receptions, Engagement & Sangeet',
   },
   {
-    name: 'Indoor Fine Dining & Banquet Hall',
-    capacity: 'Up to 150 Guests',
-    idealFor: 'Family Dinners, Birthdays, Anniversaries & Meetings',
+    name: 'Air-Conditioned Indoor Hall',
+    capacity: 'Enquire for Capacity',
+    idealFor: 'Family Dinners, Birthdays, Anniversaries & Gatherings',
   },
   {
     name: 'Illuminated Rooftop Terrace',
-    capacity: 'Up to 120 Guests',
-    idealFor: 'Evening Cocktail Gatherings, Haldi & Intimate Parties',
+    capacity: 'Enquire for Capacity',
+    idealFor: 'Evening Celebrations, Pre-Wedding & Intimate Parties',
   },
 ];
 

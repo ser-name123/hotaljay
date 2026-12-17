@@ -9,21 +9,24 @@ import {
   Grid2x2,
   Home,
   Images,
+  Info,
   MessageCircle,
   Phone,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
+import { HOTEL_INFO, getWhatsAppUrl } from '../lib/hotelInfo';
 
 interface MobileBottomNavProps {
   onOpenBooking: () => void;
 }
 
 const MORE_ITEMS = [
-  { label: 'Experiences', sub: 'Safaris, Spa & Sunset', to: '/experiences', icon: Compass },
-  { label: 'Weddings', sub: 'Lawns & Celebrations', to: '/weddings', icon: Crown },
-  { label: 'Gallery', sub: 'Palace Visuals', to: '/gallery', icon: Images },
-  { label: 'Contact', sub: 'Location & Concierge', to: '/contact', icon: Phone },
+  { label: 'About Us', sub: 'Our Story & Location', to: '/about', icon: Info },
+  { label: 'Resort', sub: 'Open Lawns & Facilities', to: '/experiences', icon: Compass },
+  { label: 'Weddings', sub: 'Events & Celebrations', to: '/weddings', icon: Crown },
+  { label: 'Gallery', sub: 'Photos & Palace Films', to: '/gallery', icon: Images },
+  { label: 'Contact', sub: 'Map, Call & Enquiry', to: '/contact', icon: Phone },
 ];
 
 export function MobileBottomNav({ onOpenBooking }: MobileBottomNavProps) {
@@ -97,14 +100,16 @@ export function MobileBottomNav({ onOpenBooking }: MobileBottomNavProps) {
               {/* Quick Concierge Actions */}
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
                 <a
-                  href="tel:+919829012345"
+                  href={HOTEL_INFO.phoneHref}
                   className="py-3 rounded-xl bg-white/8 border border-white/10 text-xs uppercase tracking-[0.16em] text-[#FAF6EF] flex items-center justify-center gap-2 font-medium"
                 >
                   <Phone className="w-4 h-4 text-[#E2C578]" />
-                  <span>Call Desk</span>
+                  <span>Call Now</span>
                 </a>
                 <a
-                  href="https://wa.me/919829012345?text=Hello%20Hotel%20Jay%20Palace%20Concierge"
+                  href={getWhatsAppUrl(
+                    'Hello Hotel Jay Palace (Reengus, Near Khatu Shyam Ji), I would like to enquire about rooms or dining.'
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="py-3 rounded-xl bg-[#C9A24B] text-[#042A30] text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2 font-semibold"
