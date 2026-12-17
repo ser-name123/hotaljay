@@ -167,6 +167,36 @@ export function AboutPage({ onOpenBooking }: AboutPageProps) {
         </div>
       </section>
 
+      {/* Sacred Proximity Banner — Shree Khatu Shyam Ji */}
+      <section className="py-16 bg-[#042A30] text-[#FAF6EF] border-t border-[#C9A24B]/30">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <Reveal direction="right" className="lg:col-span-5">
+            <div className="rounded-sm overflow-hidden border border-[#C9A24B]/40 shadow-2xl">
+              <img
+                src="/images/khatu-shyam-temple.jpg"
+                alt="Shree Khatu Shyam Ji Temple Near Hotel Jay Palace Reengus"
+                loading="lazy"
+                className="w-full h-72 sm:h-80 object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal direction="left" delay={0.1} className="lg:col-span-7 space-y-4">
+            <span className="text-[11px] uppercase tracking-[0.28em] text-[#E2C578] font-semibold">
+              Jai Shree Shyam • Devotional Convenience
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl leading-tight">
+              A Restful Stop for{' '}
+              <span className="italic text-[#E2C578] font-normal">Khatu Shyam Ji Visitors</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#FAF6EF]/80 font-light leading-relaxed">
+              Situated on N.H.-52 opposite Bawdi ka Balaji in Reengus, Hotel Jay Palace is
+              thoughtfully positioned for families and devotees travelling for Shree Khatu Shyam Ji
+              darshan — combining clean modern rooms, comforting meals, and easy highway parking.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Genuine Property Photographs */}
       <section className="py-20 bg-[#F1E9DC]/75 border-y border-[#042A30]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8">

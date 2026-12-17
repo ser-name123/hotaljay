@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -410,6 +410,96 @@ export function HomePage({
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7.5 Sacred Darshan Highlight — Near Shree Khatu Shyam Ji */}
+      <section className="py-20 bg-[#042A30] text-[#FAF6EF] border-y border-[#C9A24B]/35 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[220px] rounded-full bg-[#C9A24B]/12 blur-[95px]"
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <Reveal direction="right" className="lg:col-span-5 space-y-5">
+              <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.28em] text-[#E2C578] font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Jai Shree Shyam • Darshan &amp; Stay</span>
+              </div>
+              <h2 className="font-serif text-4xl sm:text-5xl leading-tight">
+                Peaceful Hospitality Near{' '}
+                <span className="italic text-[#E2C578] font-normal">Shree Khatu Shyam Ji</span>
+              </h2>
+              <p className="text-sm sm:text-[15px] text-[#FAF6EF]/80 font-light leading-relaxed">
+                Visiting <strong className="text-[#FAF6EF] font-medium">Khatu Shyam Ji Temple</strong>{' '}
+                with family or loved ones? Rest comfortably at Hotel Jay Palace on N.H.-52, Opp.
+                Bawdi ka Balaji, Reengus — offering clean A.C. rooms, wholesome family dining, and
+                warm devotional hospitality.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={onReserveFromHero}
+                  className="btn-gold-shimmer px-6 py-3.5 bg-[#C9A24B] hover:bg-[#E2C578] text-[#042A30] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm transition-all cursor-pointer"
+                >
+                  Book Darshan Stay
+                </button>
+                <a
+                  href={getWhatsAppUrl(
+                    'Jai Shree Shyam! Hello Hotel Jay Palace (Reengus), I am visiting Khatu Shyam Ji Temple and would like to enquire about room availability.'
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-6 py-3.5 border border-[#C9A24B]/50 hover:border-[#E2C578] text-[#E2C578] text-xs uppercase tracking-[0.2em] font-semibold rounded-sm inline-flex items-center gap-2 transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal direction="left" delay={0.1} className="lg:col-span-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="group rounded-sm overflow-hidden border border-[#C9A24B]/40 bg-[#021C20] shadow-2xl">
+                  <div className="h-64 sm:h-72 overflow-hidden">
+                    <img
+                      src="/images/khatu-shyam-temple.jpg"
+                      alt="Shree Khatu Shyam Ji Temple Architecture Near Reengus"
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#E2C578]">
+                      Sacred Pilgrimage
+                    </span>
+                    <p className="font-serif text-xl text-[#FAF6EF] mt-0.5">
+                      Shree Khatu Shyam Ji Temple
+                    </p>
+                  </div>
+                </div>
+
+                <div className="group rounded-sm overflow-hidden border border-[#C9A24B]/40 bg-[#021C20] shadow-2xl">
+                  <div className="h-64 sm:h-72 overflow-hidden">
+                    <img
+                      src="/images/khatu-shyam-darshan.jpg"
+                      alt="Shree Khatu Shyam Ji Floral Shringar Darshan"
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#E2C578]">
+                      Divine Blessings
+                    </span>
+                    <p className="font-serif text-xl text-[#FAF6EF] mt-0.5">
+                      Baba Shyam Floral Shringar
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

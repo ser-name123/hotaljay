@@ -463,18 +463,31 @@ export function ContactPage() {
             </div>
 
             <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {REACH_INFO.map((item) => {
+              {REACH_INFO.map((item, idx) => {
                 const Icon = item.icon;
+                const isTempleCard = idx === 1;
                 return (
                   <StaggerItem key={item.title}>
-                    <div className="h-full p-7 bg-white border border-[#042A30]/10 hover:border-[#C9A24B]/60 rounded-sm text-center space-y-3 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md">
-                      <div className="w-12 h-12 rounded-sm bg-[#042A30] text-[#E2C578] flex items-center justify-center mx-auto">
-                        <Icon className="w-5 h-5" />
+                    <div className="h-full bg-white border border-[#042A30]/10 hover:border-[#C9A24B]/60 rounded-sm overflow-hidden text-center transition-all hover:-translate-y-1 shadow-sm hover:shadow-md flex flex-col">
+                      {isTempleCard && (
+                        <div className="h-36 overflow-hidden border-b border-[#C9A24B]/25">
+                          <img
+                            src="/images/khatu-shyam-temple.jpg"
+                            alt="Shree Khatu Shyam Ji Temple"
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="p-7 space-y-3 flex-1 flex flex-col justify-center">
+                        <div className="w-12 h-12 rounded-sm bg-[#042A30] text-[#E2C578] flex items-center justify-center mx-auto">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h4 className="font-serif text-2xl text-[#042A30]">{item.title}</h4>
+                        <p className="text-sm text-[#5A6668] font-light leading-relaxed">
+                          {item.detail}
+                        </p>
                       </div>
-                      <h4 className="font-serif text-2xl text-[#042A30]">{item.title}</h4>
-                      <p className="text-sm text-[#5A6668] font-light leading-relaxed">
-                        {item.detail}
-                      </p>
                     </div>
                   </StaggerItem>
                 );
